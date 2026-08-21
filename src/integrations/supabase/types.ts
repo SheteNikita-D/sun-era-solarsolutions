@@ -14,16 +14,360 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      admins: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          role: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id: string
+          role?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          role?: string
+        }
+        Relationships: []
+      }
+      analytics_events: {
+        Row: {
+          anonymous_session_id: string
+          approximate_region: string | null
+          created_at: string
+          device_category: string | null
+          event_type: string
+          id: string
+          page: string | null
+          source: string | null
+        }
+        Insert: {
+          anonymous_session_id: string
+          approximate_region?: string | null
+          created_at?: string
+          device_category?: string | null
+          event_type: string
+          id?: string
+          page?: string | null
+          source?: string | null
+        }
+        Update: {
+          anonymous_session_id?: string
+          approximate_region?: string | null
+          created_at?: string
+          device_category?: string | null
+          event_type?: string
+          id?: string
+          page?: string | null
+          source?: string | null
+        }
+        Relationships: []
+      }
+      audit_logs: {
+        Row: {
+          action: string
+          admin_id: string | null
+          created_at: string
+          id: string
+          resource_id: string | null
+          resource_type: string | null
+        }
+        Insert: {
+          action: string
+          admin_id?: string | null
+          created_at?: string
+          id?: string
+          resource_id?: string | null
+          resource_type?: string | null
+        }
+        Update: {
+          action?: string
+          admin_id?: string | null
+          created_at?: string
+          id?: string
+          resource_id?: string | null
+          resource_type?: string | null
+        }
+        Relationships: []
+      }
+      chat_messages: {
+        Row: {
+          created_at: string
+          id: string
+          message: string
+          role: string
+          session_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          message: string
+          role: string
+          session_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          message?: string
+          role?: string
+          session_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chat_messages_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "chat_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      chat_sessions: {
+        Row: {
+          anonymous_session_id: string
+          created_at: string
+          expires_at: string
+          id: string
+        }
+        Insert: {
+          anonymous_session_id: string
+          created_at?: string
+          expires_at?: string
+          id?: string
+        }
+        Update: {
+          anonymous_session_id?: string
+          created_at?: string
+          expires_at?: string
+          id?: string
+        }
+        Relationships: []
+      }
+      contact_events: {
+        Row: {
+          anonymous_session_id: string
+          created_at: string
+          event_type: string
+          id: string
+        }
+        Insert: {
+          anonymous_session_id: string
+          created_at?: string
+          event_type: string
+          id?: string
+        }
+        Update: {
+          anonymous_session_id?: string
+          created_at?: string
+          event_type?: string
+          id?: string
+        }
+        Relationships: []
+      }
+      faq: {
+        Row: {
+          answer: string
+          category: string | null
+          created_at: string
+          id: string
+          is_active: boolean
+          question: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          answer: string
+          category?: string | null
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          question: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          answer?: string
+          category?: string | null
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          question?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      knowledge_base: {
+        Row: {
+          approved: boolean
+          category: string | null
+          content: string
+          created_at: string
+          id: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          approved?: boolean
+          category?: string | null
+          content: string
+          created_at?: string
+          id?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          approved?: boolean
+          category?: string | null
+          content?: string
+          created_at?: string
+          id?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      leads: {
+        Row: {
+          admin_notes: string | null
+          created_at: string
+          email: string | null
+          id: string
+          location: string | null
+          message: string | null
+          name: string
+          phone: string
+          property_type: string | null
+          requirement: string | null
+          service: string | null
+          source: string
+          status: Database["public"]["Enums"]["lead_status"]
+          updated_at: string
+        }
+        Insert: {
+          admin_notes?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          location?: string | null
+          message?: string | null
+          name: string
+          phone: string
+          property_type?: string | null
+          requirement?: string | null
+          service?: string | null
+          source?: string
+          status?: Database["public"]["Enums"]["lead_status"]
+          updated_at?: string
+        }
+        Update: {
+          admin_notes?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          location?: string | null
+          message?: string | null
+          name?: string
+          phone?: string
+          property_type?: string | null
+          requirement?: string | null
+          service?: string | null
+          source?: string
+          status?: Database["public"]["Enums"]["lead_status"]
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      page_views: {
+        Row: {
+          anonymous_session_id: string
+          created_at: string
+          id: string
+          page: string
+        }
+        Insert: {
+          anonymous_session_id: string
+          created_at?: string
+          id?: string
+          page: string
+        }
+        Update: {
+          anonymous_session_id?: string
+          created_at?: string
+          id?: string
+          page?: string
+        }
+        Relationships: []
+      }
+      privacy_requests: {
+        Row: {
+          created_at: string
+          description: string | null
+          email: string
+          id: string
+          request_type: string
+          status: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          email: string
+          id?: string
+          request_type: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          email?: string
+          id?: string
+          request_type?: string
+          status?: string
+        }
+        Relationships: []
+      }
+      site_settings: {
+        Row: {
+          key: string
+          label: string | null
+          updated_at: string
+          value: string
+        }
+        Insert: {
+          key: string
+          label?: string | null
+          updated_at?: string
+          value: string
+        }
+        Update: {
+          key?: string
+          label?: string | null
+          updated_at?: string
+          value?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      is_admin: { Args: { _uid: string }; Returns: boolean }
+      purge_expired_data: { Args: never; Returns: undefined }
     }
     Enums: {
-      [_ in never]: never
+      lead_status:
+        | "New"
+        | "Contacted"
+        | "Interested"
+        | "Converted"
+        | "Not Interested"
+        | "Closed"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +494,15 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      lead_status: [
+        "New",
+        "Contacted",
+        "Interested",
+        "Converted",
+        "Not Interested",
+        "Closed",
+      ],
+    },
   },
 } as const
