@@ -23,7 +23,7 @@ export const Route = createFileRoute("/solar-solutions")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: SolarSolutions;
+  component: SolarSolutions,
 });
 
 function SolarSolutions() {
