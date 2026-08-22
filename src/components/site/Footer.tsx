@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { Phone, Mail, MapPin, MessageCircle, Sun } from "lucide-react";
+import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 
+import { Logo } from "./Logo";
 import { BUSINESS, whatsappUrl } from "@/lib/business";
 import { trackContactEvent } from "@/lib/analytics";
 
