@@ -24,9 +24,9 @@ export function Footer() {
     <footer className="mt-20 bg-charcoal text-charcoal-foreground">
       <div className="container-page grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <div className="flex items-center gap-2.5">
-            <span className="flex size-9 items-center justify-center rounded-md bg-gold text-gold-foreground">
-              <Sun className="size-5" aria-hidden="true" />
+          <div className="flex items-center gap-3">
+            <span className="flex items-center justify-center rounded-md bg-white p-1.5">
+              <Logo className="h-9 w-auto" />
             </span>
             <span className="font-display text-lg font-bold">Sun_Era Solar Solutions</span>
           </div>
