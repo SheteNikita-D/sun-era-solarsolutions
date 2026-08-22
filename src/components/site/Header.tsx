@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Menu, X, Sun } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 import { QuoteButton } from "./cta";
+import { Logo } from "./Logo";
 import { BUSINESS } from "@/lib/business";
 
 const NAV = [
@@ -23,9 +24,7 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
       <div className="container-page flex h-16 items-center justify-between gap-4 lg:h-18">
         <Link to="/" className="flex items-center gap-2.5" aria-label={`${BUSINESS.name} home`}>
-          <span className="flex size-9 items-center justify-center rounded-md bg-primary text-primary-foreground">
-            <Sun className="size-5" aria-hidden="true" />
-          </span>
+          <Logo className="h-10 w-auto sm:h-11" />
           <span className="font-display text-base leading-tight font-bold tracking-tight sm:text-lg">
             Sun_Era
             <span className="block text-[0.62rem] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
