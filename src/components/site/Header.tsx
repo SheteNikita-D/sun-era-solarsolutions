@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Menu, X, Sun } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 import { QuoteButton } from "./cta";
+import { Logo } from "./Logo";
 import { BUSINESS } from "@/lib/business";
 
 const NAV = [
