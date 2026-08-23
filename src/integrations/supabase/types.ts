@@ -331,6 +331,182 @@ export type Database = {
         }
         Relationships: []
       }
+      projects: {
+        Row: {
+          approved: boolean
+          capacity_kw: number | null
+          created_at: string
+          description: string | null
+          id: string
+          image_path: string | null
+          image_url: string | null
+          location: string | null
+          project_type: string | null
+          sort_order: number
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          approved?: boolean
+          capacity_kw?: number | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          image_path?: string | null
+          image_url?: string | null
+          location?: string | null
+          project_type?: string | null
+          sort_order?: number
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          approved?: boolean
+          capacity_kw?: number | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          image_path?: string | null
+          image_url?: string | null
+          location?: string | null
+          project_type?: string | null
+          sort_order?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      quotation_requests: {
+        Row: {
+          address: string
+          admin_notes: string | null
+          capacity_kw: number
+          consumer_number: string | null
+          created_at: string
+          customer_type: string
+          email: string | null
+          id: string
+          message: string | null
+          name: string
+          phone: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          address: string
+          admin_notes?: string | null
+          capacity_kw: number
+          consumer_number?: string | null
+          created_at?: string
+          customer_type: string
+          email?: string | null
+          id?: string
+          message?: string | null
+          name: string
+          phone: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          address?: string
+          admin_notes?: string | null
+          capacity_kw?: number
+          consumer_number?: string | null
+          created_at?: string
+          customer_type?: string
+          email?: string | null
+          id?: string
+          message?: string | null
+          name?: string
+          phone?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      quotations: {
+        Row: {
+          capacity_kw: number | null
+          created_at: string
+          created_by: string | null
+          customer_address: string | null
+          customer_email: string | null
+          customer_name: string
+          customer_phone: string | null
+          gst_amount: number
+          gst_percent: number
+          id: string
+          items: Json
+          notes: string | null
+          payable_amount: number
+          quotation_number: string
+          request_id: string | null
+          sent_at: string | null
+          status: string
+          subsidy_amount: number
+          subtotal: number
+          total_amount: number
+          updated_at: string
+          valid_until: string | null
+        }
+        Insert: {
+          capacity_kw?: number | null
+          created_at?: string
+          created_by?: string | null
+          customer_address?: string | null
+          customer_email?: string | null
+          customer_name: string
+          customer_phone?: string | null
+          gst_amount?: number
+          gst_percent?: number
+          id?: string
+          items?: Json
+          notes?: string | null
+          payable_amount?: number
+          quotation_number: string
+          request_id?: string | null
+          sent_at?: string | null
+          status?: string
+          subsidy_amount?: number
+          subtotal?: number
+          total_amount?: number
+          updated_at?: string
+          valid_until?: string | null
+        }
+        Update: {
+          capacity_kw?: number | null
+          created_at?: string
+          created_by?: string | null
+          customer_address?: string | null
+          customer_email?: string | null
+          customer_name?: string
+          customer_phone?: string | null
+          gst_amount?: number
+          gst_percent?: number
+          id?: string
+          items?: Json
+          notes?: string | null
+          payable_amount?: number
+          quotation_number?: string
+          request_id?: string | null
+          sent_at?: string | null
+          status?: string
+          subsidy_amount?: number
+          subtotal?: number
+          total_amount?: number
+          updated_at?: string
+          valid_until?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quotations_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "quotation_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       site_settings: {
         Row: {
           key: string

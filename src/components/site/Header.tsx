@@ -22,12 +22,18 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-      <div className="container-page flex h-16 items-center justify-between gap-4 lg:h-18">
-        <Link to="/" className="flex items-center gap-2.5" aria-label={`${BUSINESS.name} home`}>
-          <Logo className="h-10 w-auto sm:h-11" />
-          <span className="font-display text-base leading-tight font-bold tracking-tight sm:text-lg">
-            Sun_Era
-            <span className="block text-[0.62rem] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
+      <div className="container-page flex h-20 items-center justify-between gap-4 lg:h-24">
+        <Link
+          to="/"
+          className="flex items-center gap-3"
+          aria-label={`${BUSINESS.name} home`}
+        >
+          <Logo className="h-12 w-auto sm:h-14 lg:h-16" />
+          <span className="font-display leading-tight">
+            <span className="block text-lg font-extrabold tracking-tight text-primary sm:text-2xl lg:text-[1.7rem]">
+              Sun_Era
+            </span>
+            <span className="block text-[0.7rem] font-bold tracking-[0.22em] text-charcoal uppercase sm:text-xs lg:text-sm">
               Solar Solutions
             </span>
           </span>
@@ -51,7 +57,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <QuoteButton size="sm" className="hidden sm:inline-flex" />
+          <QuoteButton size="sm" className="hidden sm:inline-flex" label="Get Quotation" />
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -85,8 +91,17 @@ export function Header() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link
+                to="/get-quotation"
+                onClick={() => setOpen(false)}
+                className="block rounded-md px-3 py-2.5 text-sm font-medium text-foreground"
+              >
+                Get Quotation
+              </Link>
+            </li>
             <li className="pt-2">
-              <QuoteButton className="w-full" />
+              <QuoteButton className="w-full" label="Get Quotation" />
             </li>
           </ul>
         </nav>
