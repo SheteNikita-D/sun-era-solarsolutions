@@ -77,8 +77,7 @@ export function MessageUsButton({
 export function QuoteButton({ tone = "gold", size, className, label }: CtaProps) {
   return (
     <Link
-      to="/contact"
-      hash="quote"
+      to="/get-quotation"
       onClick={() => void trackEvent("quote_cta_clicked")}
       className={cn(ctaVariants({ tone, size }), className)}
     >
