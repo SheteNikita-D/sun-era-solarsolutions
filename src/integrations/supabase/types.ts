@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.15"
+    PostgrestVersion: "14.5"
   }
   public: {
     Tables: {
@@ -172,31 +172,37 @@ export type Database = {
       faq: {
         Row: {
           answer: string
+          answer_mr: string | null
           category: string | null
           created_at: string
           id: string
           is_active: boolean
           question: string
+          question_mr: string | null
           sort_order: number
           updated_at: string
         }
         Insert: {
           answer: string
+          answer_mr?: string | null
           category?: string | null
           created_at?: string
           id?: string
           is_active?: boolean
           question: string
+          question_mr?: string | null
           sort_order?: number
           updated_at?: string
         }
         Update: {
           answer?: string
+          answer_mr?: string | null
           category?: string | null
           created_at?: string
           id?: string
           is_active?: boolean
           question?: string
+          question_mr?: string | null
           sort_order?: number
           updated_at?: string
         }
@@ -337,6 +343,7 @@ export type Database = {
           capacity_kw: number | null
           created_at: string
           description: string | null
+          details: string | null
           id: string
           image_path: string | null
           image_url: string | null
@@ -351,6 +358,7 @@ export type Database = {
           capacity_kw?: number | null
           created_at?: string
           description?: string | null
+          details?: string | null
           id?: string
           image_path?: string | null
           image_url?: string | null
@@ -365,6 +373,7 @@ export type Database = {
           capacity_kw?: number | null
           created_at?: string
           description?: string | null
+          details?: string | null
           id?: string
           image_path?: string | null
           image_url?: string | null
