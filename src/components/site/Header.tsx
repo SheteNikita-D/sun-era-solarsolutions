@@ -4,21 +4,25 @@ import { Menu, X } from "lucide-react";
 
 import { QuoteButton } from "./cta";
 import { Logo } from "./Logo";
+import { LanguageToggle } from "./LanguageToggle";
 import { BUSINESS } from "@/lib/business";
+import { useLang } from "@/lib/lang";
+import type { StringKey } from "@/lib/translations";
 
-const NAV = [
-  { to: "/", label: "Home" },
-  { to: "/about", label: "About" },
-  { to: "/services", label: "Services" },
-  { to: "/solar-solutions", label: "Solar Solutions" },
-  { to: "/proposal-3kw", label: "3KW Proposal" },
-  { to: "/why-choose-us", label: "Why Choose Us" },
-  { to: "/faq", label: "FAQ" },
-  { to: "/contact", label: "Contact" },
-] as const;
+const NAV: { to: string; key: StringKey }[] = [
+  { to: "/", key: "nav.home" },
+  { to: "/about", key: "nav.about" },
+  { to: "/services", key: "nav.services" },
+  { to: "/solar-solutions", key: "nav.solarSolutions" },
+  { to: "/proposal-3kw", key: "nav.proposal" },
+  { to: "/why-choose-us", key: "nav.whyUs" },
+  { to: "/faq", key: "nav.faq" },
+  { to: "/contact", key: "nav.contact" },
+];
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const { t } = useLang();
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
@@ -34,7 +38,7 @@ export function Header() {
               Sun_Era
             </span>
             <span className="block text-[0.7rem] font-bold tracking-[0.22em] text-charcoal uppercase sm:text-xs lg:text-sm">
-              Solar Solutions
+              {t("brand.tagline")}
             </span>
           </span>
         </Link>
@@ -49,7 +53,7 @@ export function Header() {
                   activeProps={{ className: "text-primary bg-secondary" }}
                   className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
                 >
-                  {item.label}
+                  {t(item.key)}
                 </Link>
               </li>
             ))}
@@ -57,14 +61,15 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <QuoteButton size="sm" className="hidden sm:inline-flex" label="Get Quotation" />
+          <LanguageToggle className="hidden sm:flex" />
+          <QuoteButton size="sm" className="hidden sm:inline-flex" />
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
             className="rounded-md border border-border p-2 text-foreground xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={open ? t("nav.closeMenu") : t("nav.openMenu")}
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -87,21 +92,15 @@ export function Header() {
                   activeProps={{ className: "text-primary bg-secondary" }}
                   className="block rounded-md px-3 py-2.5 text-sm font-medium text-foreground"
                 >
-                  {item.label}
+                  {t(item.key)}
                 </Link>
               </li>
             ))}
-            <li>
-              <Link
-                to="/get-quotation"
-                onClick={() => setOpen(false)}
-                className="block rounded-md px-3 py-2.5 text-sm font-medium text-foreground"
-              >
-                Get Quotation
-              </Link>
+            <li className="pt-2">
+              <LanguageToggle className="w-fit" />
             </li>
             <li className="pt-2">
-              <QuoteButton className="w-full" label="Get Quotation" />
+              <QuoteButton className="w-full" />
             </li>
           </ul>
         </nav>
