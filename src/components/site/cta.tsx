@@ -1,10 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { Phone, MessageCircle, FileText } from "lucide-react";
+import { Phone, MessageCircle, FileText, Mail } from "lucide-react";
 import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 import { BUSINESS, whatsappUrl } from "@/lib/business";
 import { trackContactEvent, trackEvent } from "@/lib/analytics";
+import { useLang } from "@/lib/lang";
 
 export const ctaVariants = cva(
   "inline-flex items-center justify-center gap-2 rounded-md font-display text-sm font-semibold transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
@@ -38,6 +39,7 @@ type CtaProps = VariantProps<typeof ctaVariants> & {
 
 /** Opens the phone dialer on mobile. We record the click only — never the call. */
 export function CallNowButton({ tone, size, className, label }: CtaProps) {
+  const { t } = useLang();
   return (
     <a
       href={`tel:${BUSINESS.phoneDial}`}
@@ -46,7 +48,7 @@ export function CallNowButton({ tone, size, className, label }: CtaProps) {
       aria-label={`Call Sun_Era Solar Solutions on ${BUSINESS.phoneDisplay}`}
     >
       <Phone aria-hidden="true" />
-      {label ?? "Call Now"}
+      {label ?? t("cta.call")}
     </a>
   );
 }
@@ -59,6 +61,7 @@ export function MessageUsButton({
   label,
   message,
 }: CtaProps & { message?: string }) {
+  const { t } = useLang();
   return (
     <a
       href={whatsappUrl(message)}
@@ -69,12 +72,26 @@ export function MessageUsButton({
       aria-label="Message Sun_Era Solar Solutions on WhatsApp"
     >
       <MessageCircle aria-hidden="true" />
-      {label ?? "Message Us"}
+      {label ?? t("cta.message")}
+    </a>
+  );
+}
+
+export function EmailUsButton({ tone = "outline", size, className, label }: CtaProps) {
+  const { t } = useLang();
+  return (
+    <a
+      href={`mailto:${BUSINESS.email}`}
+      className={cn(ctaVariants({ tone, size }), className)}
+    >
+      <Mail aria-hidden="true" />
+      {label ?? t("cta.email")}
     </a>
   );
 }
 
 export function QuoteButton({ tone = "gold", size, className, label }: CtaProps) {
+  const { t } = useLang();
   return (
     <Link
       to="/get-quotation"
@@ -82,7 +99,7 @@ export function QuoteButton({ tone = "gold", size, className, label }: CtaProps)
       className={cn(ctaVariants({ tone, size }), className)}
     >
       <FileText aria-hidden="true" />
-      {label ?? "Get a Quote"}
+      {label ?? t("cta.quote")}
     </Link>
   );
 }
