@@ -77,11 +77,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Sun_Era Solar Solutions | Solar Systems in Niphad, Nashik" },
+      {
+        name: "description",
+        content:
+          "On-grid and off-grid solar systems, solar street lights and house wiring by Sun_Era Solar Solutions, Niphad, Nashik.",
+      },
+      { name: "author", content: "Sun_Era Solar Solutions" },
+      { property: "og:title", content: "Sun_Era Solar Solutions" },
+      {
+        property: "og:description",
+        content: "Solar systems, street lights and house wiring in Niphad, Nashik.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
