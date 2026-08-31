@@ -25,7 +25,7 @@ export const Route = createFileRoute("/why-choose-us")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: WhyChooseUs;
+  component: WhyChooseUs,
 });
 
 function WhyChooseUs() {
