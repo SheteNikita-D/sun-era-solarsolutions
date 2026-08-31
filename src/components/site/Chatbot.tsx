@@ -5,6 +5,7 @@ import { MessageSquare, X, Send, Loader2 } from "lucide-react";
 import { askSolarAssistant } from "@/lib/chat.functions";
 import { CHATBOT_ERROR } from "@/lib/business";
 import { getAnonymousSessionId, trackEvent } from "@/lib/analytics";
+import { useLang } from "@/lib/lang";
 import { CallNowButton, MessageUsButton, QuoteButton } from "./cta";
 
 type Msg = { role: "user" | "assistant"; content: string };
@@ -23,6 +24,7 @@ export function Chatbot() {
   const [sessionStarted, setSessionStarted] = useState(false);
   const ask = useServerFn(askSolarAssistant);
   const endRef = useRef<HTMLDivElement>(null);
+  const { t } = useLang();
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ block: "end" });
@@ -67,7 +69,7 @@ export function Chatbot() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls="solar-assistant"
-        aria-label={open ? "Close Sun_Era Solar Assistant" : "Open Sun_Era Solar Assistant"}
+        aria-label={open ? t("nav.closeMenu") : t("chat.open")}
         className="fixed right-4 bottom-20 z-50 flex size-13 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-elevated transition-transform hover:scale-105 md:bottom-6"
       >
         {open ? <X className="size-6" /> : <MessageSquare className="size-6" />}
@@ -76,14 +78,12 @@ export function Chatbot() {
       {open && (
         <section
           id="solar-assistant"
-          aria-label="Sun_Era Solar Assistant"
+          aria-label={t("chat.title")}
           className="fixed inset-x-3 bottom-36 z-50 flex max-h-[70vh] flex-col overflow-hidden rounded-xl border border-border bg-card shadow-elevated md:inset-x-auto md:right-6 md:bottom-24 md:w-96"
         >
           <header className="border-b border-border bg-primary px-4 py-3 text-primary-foreground">
-            <h2 className="font-display text-sm font-semibold">Sun_Era Solar Assistant</h2>
-            <p className="text-xs text-primary-foreground/75">
-              Answers only from Sun_Era's approved information
-            </p>
+            <h2 className="font-display text-sm font-semibold">{t("chat.title")}</h2>
+            <p className="text-xs text-primary-foreground/75">{t("chat.intro")}</p>
           </header>
 
           <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
@@ -102,17 +102,14 @@ export function Chatbot() {
             {busy && (
               <p className="flex items-center gap-2 text-xs text-muted-foreground">
                 <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
-                Thinking…
+                {t("quote.submitting")}
               </p>
             )}
             {showLeadPrompt && !busy && (
               <div className="rounded-lg border border-border bg-background p-3">
-                <p className="font-display text-sm font-semibold">Interested in Solar?</p>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  Would you like our team to contact you?
-                </p>
+                <p className="font-display text-sm font-semibold">{t("cta.quote")}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <QuoteButton size="sm" label="Request Quote" />
+                  <QuoteButton size="sm" />
                   <CallNowButton size="sm" tone="outline" />
                   <MessageUsButton size="sm" tone="outline" />
                 </div>
@@ -123,28 +120,27 @@ export function Chatbot() {
 
           <form onSubmit={send} className="flex items-center gap-2 border-t border-border p-3">
             <label htmlFor="assistant-input" className="sr-only">
-              Ask the Sun_Era Solar Assistant
+              {t("chat.placeholder")}
             </label>
             <input
               id="assistant-input"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               maxLength={500}
-              placeholder="Ask about services, the 3KW system…"
+              placeholder={t("chat.placeholder")}
               className="h-10 flex-1 rounded-md border border-input bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
             <button
               type="submit"
               disabled={busy || !input.trim()}
               className="flex size-10 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground disabled:opacity-50"
-              aria-label="Send message"
+              aria-label={t("chat.send")}
             >
               <Send className="size-4" />
             </button>
           </form>
           <p className="border-t border-border px-3 py-2 text-[0.68rem] text-muted-foreground">
-            Chat messages are stored anonymously for up to 30 days. Please do not share
-            passwords, OTPs, Aadhaar, bank or card details.
+            {t("quote.privacy")}
           </p>
         </section>
       )}
