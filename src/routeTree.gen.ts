@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as GetQuotationRouteImport } from './routes/get-quotation'
 import { Route as Proposal3kwRouteImport } from './routes/proposal-3kw'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SolarSolutionsRouteImport } from './routes/solar-solutions'
@@ -23,6 +24,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GetQuotationRoute = GetQuotationRouteImport.update({
+  id: '/get-quotation',
+  path: '/get-quotation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Proposal3kwRoute = Proposal3kwRouteImport.update({
@@ -44,6 +50,7 @@ const SolarSolutionsRoute = SolarSolutionsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/get-quotation': typeof GetQuotationRoute
   '/proposal-3kw': typeof Proposal3kwRoute
   '/services': typeof ServicesRoute
   '/solar-solutions': typeof SolarSolutionsRoute
@@ -51,6 +58,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/get-quotation': typeof GetQuotationRoute
   '/proposal-3kw': typeof Proposal3kwRoute
   '/services': typeof ServicesRoute
   '/solar-solutions': typeof SolarSolutionsRoute
@@ -59,19 +67,33 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/get-quotation': typeof GetQuotationRoute
   '/proposal-3kw': typeof Proposal3kwRoute
   '/services': typeof ServicesRoute
   '/solar-solutions': typeof SolarSolutionsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/proposal-3kw' | '/services' | '/solar-solutions'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/get-quotation'
+    | '/proposal-3kw'
+    | '/services'
+    | '/solar-solutions'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/proposal-3kw' | '/services' | '/solar-solutions'
+  to:
+    | '/'
+    | '/about'
+    | '/get-quotation'
+    | '/proposal-3kw'
+    | '/services'
+    | '/solar-solutions'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/get-quotation'
     | '/proposal-3kw'
     | '/services'
     | '/solar-solutions'
@@ -80,6 +102,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  GetQuotationRoute: typeof GetQuotationRoute
   Proposal3kwRoute: typeof Proposal3kwRoute
   ServicesRoute: typeof ServicesRoute
   SolarSolutionsRoute: typeof SolarSolutionsRoute
@@ -99,6 +122,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/get-quotation': {
+      id: '/get-quotation'
+      path: '/get-quotation'
+      fullPath: '/get-quotation'
+      preLoaderRoute: typeof GetQuotationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/proposal-3kw': {
@@ -128,6 +158,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  GetQuotationRoute: GetQuotationRoute,
   Proposal3kwRoute: Proposal3kwRoute,
   ServicesRoute: ServicesRoute,
   SolarSolutionsRoute: SolarSolutionsRoute,
