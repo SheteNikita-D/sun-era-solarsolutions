@@ -3,9 +3,11 @@ import { Sun, BatteryCharging, Lightbulb, Cable, Check } from "lucide-react";
 
 import heroImage from "@/assets/hero-solar.jpg";
 import { SiteLayout, Section } from "@/components/site/SiteLayout";
-import { CompletedWork } from "@/components/site/CompletedWork";
+import { ProjectGallery } from "@/components/site/ProjectGallery";
 import { CallNowButton, MessageUsButton, QuoteButton } from "@/components/site/cta";
 import { BUSINESS, SERVICES, QUALITY_POINTS } from "@/lib/business";
+import { useLang } from "@/lib/lang";
+import { SERVICE_MR, QUALITY_POINTS_MR } from "@/lib/translations";
 
 export const Route = createFileRoute("/")({
   head: () => ({
