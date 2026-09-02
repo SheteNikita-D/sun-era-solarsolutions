@@ -64,9 +64,9 @@ function Index() {
       </section>
 
       <Section
-        eyebrow="What we do"
-        title="Our services"
-        intro="Four core services, delivered end to end."
+        eyebrow={t("home.servicesEyebrow")}
+        title={t("home.servicesTitle")}
+        intro={t("home.servicesIntro")}
       >
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {SERVICES.map((service) => {
