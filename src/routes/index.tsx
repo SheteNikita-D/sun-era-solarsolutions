@@ -79,8 +79,12 @@ function Index() {
                 <span className="flex size-10 items-center justify-center rounded-md bg-secondary text-primary">
                   <Icon className="size-5" aria-hidden="true" />
                 </span>
-                <h3 className="mt-4 font-display text-base font-semibold">{service.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{service.short}</p>
+                <h3 className="mt-4 font-display text-base font-semibold">
+                  {lang === "mr" ? SERVICE_MR[service.slug]!.title : service.title}
+                </h3>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {lang === "mr" ? SERVICE_MR[service.slug]!.short : service.short}
+                </p>
               </li>
             );
           })}
@@ -90,19 +94,19 @@ function Index() {
       <Section
         id="completed-work"
         tone="muted"
-        eyebrow="Completed work"
-        title="Recent installations"
-        intro="Photographs from solar systems commissioned by our team."
+        eyebrow={t("home.workEyebrow")}
+        title={t("home.workTitle")}
+        intro={t("home.workIntro")}
       >
-        <CompletedWork />
+        <ProjectGallery />
       </Section>
 
-      <Section eyebrow="Quality" title="What goes into every system">
+      <Section eyebrow={t("home.qualityEyebrow")} title={t("home.qualityTitle")}>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {QUALITY_POINTS.map((point) => (
             <li key={point} className="flex items-start gap-2.5 text-sm">
               <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-              {point}
+              {lang === "mr" ? (QUALITY_POINTS_MR[point] ?? point) : point}
             </li>
           ))}
         </ul>
@@ -110,11 +114,9 @@ function Index() {
 
       <Section tone="muted">
         <div className="rounded-xl bg-primary p-8 text-primary-foreground md:p-12">
-          <h2 className="font-display text-2xl font-bold md:text-3xl">
-            Planning a solar system? Talk to us.
-          </h2>
+          <h2 className="font-display text-2xl font-bold md:text-3xl">{t("home.ctaTitle")}</h2>
           <p className="mt-3 max-w-xl text-primary-foreground/80">
-            Call {BUSINESS.phoneDisplay} or send us a message and our team will get back to you.
+            {t("home.ctaBody", { phone: BUSINESS.phoneDisplay })}
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <CallNowButton tone="gold" size="lg" />
