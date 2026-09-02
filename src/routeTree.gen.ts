@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GetQuotationRouteImport } from './routes/get-quotation'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as Proposal3kwRouteImport } from './routes/proposal-3kw'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SolarSolutionsRouteImport } from './routes/solar-solutions'
@@ -44,6 +45,11 @@ const GetQuotationRoute = GetQuotationRouteImport.update({
   path: '/get-quotation',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const Proposal3kwRoute = Proposal3kwRouteImport.update({
   id: '/proposal-3kw',
   path: '/proposal-3kw',
@@ -71,6 +77,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/get-quotation': typeof GetQuotationRoute
+  '/privacy': typeof PrivacyRoute
   '/proposal-3kw': typeof Proposal3kwRoute
   '/services': typeof ServicesRoute
   '/solar-solutions': typeof SolarSolutionsRoute
@@ -82,6 +89,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/get-quotation': typeof GetQuotationRoute
+  '/privacy': typeof PrivacyRoute
   '/proposal-3kw': typeof Proposal3kwRoute
   '/services': typeof ServicesRoute
   '/solar-solutions': typeof SolarSolutionsRoute
@@ -94,6 +102,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/get-quotation': typeof GetQuotationRoute
+  '/privacy': typeof PrivacyRoute
   '/proposal-3kw': typeof Proposal3kwRoute
   '/services': typeof ServicesRoute
   '/solar-solutions': typeof SolarSolutionsRoute
@@ -107,6 +116,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/get-quotation'
+    | '/privacy'
     | '/proposal-3kw'
     | '/services'
     | '/solar-solutions'
@@ -118,6 +128,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/get-quotation'
+    | '/privacy'
     | '/proposal-3kw'
     | '/services'
     | '/solar-solutions'
@@ -129,6 +140,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/get-quotation'
+    | '/privacy'
     | '/proposal-3kw'
     | '/services'
     | '/solar-solutions'
@@ -141,6 +153,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
   GetQuotationRoute: typeof GetQuotationRoute
+  PrivacyRoute: typeof PrivacyRoute
   Proposal3kwRoute: typeof Proposal3kwRoute
   ServicesRoute: typeof ServicesRoute
   SolarSolutionsRoute: typeof SolarSolutionsRoute
@@ -184,6 +197,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GetQuotationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/proposal-3kw': {
       id: '/proposal-3kw'
       path: '/proposal-3kw'
@@ -221,6 +241,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
   GetQuotationRoute: GetQuotationRoute,
+  PrivacyRoute: PrivacyRoute,
   Proposal3kwRoute: Proposal3kwRoute,
   ServicesRoute: ServicesRoute,
   SolarSolutionsRoute: SolarSolutionsRoute,
