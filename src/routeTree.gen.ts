@@ -10,18 +10,27 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GetQuotationRouteImport } from './routes/get-quotation'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as Proposal3kwRouteImport } from './routes/proposal-3kw'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SolarSolutionsRouteImport } from './routes/solar-solutions'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WhyChooseUsRouteImport } from './routes/why-choose-us'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AdminLoginRouteImport } from './routes/admin.login'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -44,6 +53,11 @@ const GetQuotationRoute = GetQuotationRouteImport.update({
   path: '/get-quotation',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const Proposal3kwRoute = Proposal3kwRouteImport.update({
   id: '/proposal-3kw',
   path: '/proposal-3kw',
@@ -59,9 +73,24 @@ const SolarSolutionsRoute = SolarSolutionsRouteImport.update({
   path: '/solar-solutions',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WhyChooseUsRoute = WhyChooseUsRouteImport.update({
   id: '/why-choose-us',
   path: '/why-choose-us',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin/login',
+  path: '/admin/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -71,10 +100,14 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/get-quotation': typeof GetQuotationRoute
+  '/privacy': typeof PrivacyRoute
   '/proposal-3kw': typeof Proposal3kwRoute
   '/services': typeof ServicesRoute
   '/solar-solutions': typeof SolarSolutionsRoute
+  '/terms': typeof TermsRoute
   '/why-choose-us': typeof WhyChooseUsRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/admin/login': typeof AdminLoginRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -82,22 +115,31 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/get-quotation': typeof GetQuotationRoute
+  '/privacy': typeof PrivacyRoute
   '/proposal-3kw': typeof Proposal3kwRoute
   '/services': typeof ServicesRoute
   '/solar-solutions': typeof SolarSolutionsRoute
+  '/terms': typeof TermsRoute
   '/why-choose-us': typeof WhyChooseUsRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/admin/login': typeof AdminLoginRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
   '/get-quotation': typeof GetQuotationRoute
+  '/privacy': typeof PrivacyRoute
   '/proposal-3kw': typeof Proposal3kwRoute
   '/services': typeof ServicesRoute
   '/solar-solutions': typeof SolarSolutionsRoute
+  '/terms': typeof TermsRoute
   '/why-choose-us': typeof WhyChooseUsRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/admin/login': typeof AdminLoginRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -107,10 +149,14 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/get-quotation'
+    | '/privacy'
     | '/proposal-3kw'
     | '/services'
     | '/solar-solutions'
+    | '/terms'
     | '/why-choose-us'
+    | '/admin'
+    | '/admin/login'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -118,33 +164,46 @@ export interface FileRouteTypes {
     | '/contact'
     | '/faq'
     | '/get-quotation'
+    | '/privacy'
     | '/proposal-3kw'
     | '/services'
     | '/solar-solutions'
+    | '/terms'
     | '/why-choose-us'
+    | '/admin'
+    | '/admin/login'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/about'
     | '/contact'
     | '/faq'
     | '/get-quotation'
+    | '/privacy'
     | '/proposal-3kw'
     | '/services'
     | '/solar-solutions'
+    | '/terms'
     | '/why-choose-us'
+    | '/_authenticated/admin'
+    | '/admin/login'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
   GetQuotationRoute: typeof GetQuotationRoute
+  PrivacyRoute: typeof PrivacyRoute
   Proposal3kwRoute: typeof Proposal3kwRoute
   ServicesRoute: typeof ServicesRoute
   SolarSolutionsRoute: typeof SolarSolutionsRoute
+  TermsRoute: typeof TermsRoute
   WhyChooseUsRoute: typeof WhyChooseUsRoute
+  AdminLoginRoute: typeof AdminLoginRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -154,6 +213,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -184,6 +250,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GetQuotationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/proposal-3kw': {
       id: '/proposal-3kw'
       path: '/proposal-3kw'
@@ -205,6 +278,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SolarSolutionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/why-choose-us': {
       id: '/why-choose-us'
       path: '/why-choose-us'
@@ -212,19 +292,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WhyChooseUsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/admin/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
   GetQuotationRoute: GetQuotationRoute,
+  PrivacyRoute: PrivacyRoute,
   Proposal3kwRoute: Proposal3kwRoute,
   ServicesRoute: ServicesRoute,
   SolarSolutionsRoute: SolarSolutionsRoute,
+  TermsRoute: TermsRoute,
   WhyChooseUsRoute: WhyChooseUsRoute,
+  AdminLoginRoute: AdminLoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

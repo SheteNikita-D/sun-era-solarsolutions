@@ -3,9 +3,11 @@ import { Sun, BatteryCharging, Lightbulb, Cable, Check } from "lucide-react";
 
 import heroImage from "@/assets/hero-solar.jpg";
 import { SiteLayout, Section } from "@/components/site/SiteLayout";
-import { CompletedWork } from "@/components/site/CompletedWork";
+import { ProjectGallery } from "@/components/site/ProjectGallery";
 import { CallNowButton, MessageUsButton, QuoteButton } from "@/components/site/cta";
 import { BUSINESS, SERVICES, QUALITY_POINTS } from "@/lib/business";
+import { useLang } from "@/lib/lang";
+import { SERVICE_MR, QUALITY_POINTS_MR } from "@/lib/translations";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -37,6 +39,7 @@ const SERVICE_ICONS = {
 } as const;
 
 function Index() {
+  const { lang, t } = useLang();
   return (
     <SiteLayout>
       <section className="relative overflow-hidden border-b border-border">
@@ -47,13 +50,12 @@ function Index() {
         />
         <div className="absolute inset-0 bg-charcoal/70" />
         <div className="container-page relative py-20 text-charcoal-foreground md:py-28">
-          <p className="eyebrow text-gold">Niphad · Nashik · Maharashtra</p>
+          <p className="eyebrow text-gold">{t("home.eyebrow")}</p>
           <h1 className="mt-4 max-w-3xl font-display text-3xl font-bold text-balance md:text-5xl">
-            Solar systems installed with quality components and professional workmanship
+            {t("home.h1")}
           </h1>
           <p className="mt-5 max-w-2xl text-base text-charcoal-foreground/80 md:text-lg">
-            Sun_Era Solar Solutions designs and installs on-grid and off-grid solar systems,
-            solar street lights and house wiring for homes and businesses.
+            {t("home.intro")}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <QuoteButton size="lg" />
@@ -64,9 +66,9 @@ function Index() {
       </section>
 
       <Section
-        eyebrow="What we do"
-        title="Our services"
-        intro="Four core services, delivered end to end."
+        eyebrow={t("home.servicesEyebrow")}
+        title={t("home.servicesTitle")}
+        intro={t("home.servicesIntro")}
       >
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {SERVICES.map((service) => {
@@ -79,8 +81,12 @@ function Index() {
                 <span className="flex size-10 items-center justify-center rounded-md bg-secondary text-primary">
                   <Icon className="size-5" aria-hidden="true" />
                 </span>
-                <h3 className="mt-4 font-display text-base font-semibold">{service.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{service.short}</p>
+                <h3 className="mt-4 font-display text-base font-semibold">
+                  {lang === "mr" ? SERVICE_MR[service.slug]!.title : service.title}
+                </h3>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {lang === "mr" ? SERVICE_MR[service.slug]!.short : service.short}
+                </p>
               </li>
             );
           })}
@@ -90,19 +96,19 @@ function Index() {
       <Section
         id="completed-work"
         tone="muted"
-        eyebrow="Completed work"
-        title="Recent installations"
-        intro="Photographs from solar systems commissioned by our team."
+        eyebrow={t("home.workEyebrow")}
+        title={t("home.workTitle")}
+        intro={t("home.workIntro")}
       >
-        <CompletedWork />
+        <ProjectGallery />
       </Section>
 
-      <Section eyebrow="Quality" title="What goes into every system">
+      <Section eyebrow={t("home.qualityEyebrow")} title={t("home.qualityTitle")}>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {QUALITY_POINTS.map((point) => (
             <li key={point} className="flex items-start gap-2.5 text-sm">
               <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-              {point}
+              {lang === "mr" ? (QUALITY_POINTS_MR[point] ?? point) : point}
             </li>
           ))}
         </ul>
@@ -110,11 +116,9 @@ function Index() {
 
       <Section tone="muted">
         <div className="rounded-xl bg-primary p-8 text-primary-foreground md:p-12">
-          <h2 className="font-display text-2xl font-bold md:text-3xl">
-            Planning a solar system? Talk to us.
-          </h2>
+          <h2 className="font-display text-2xl font-bold md:text-3xl">{t("home.ctaTitle")}</h2>
           <p className="mt-3 max-w-xl text-primary-foreground/80">
-            Call {BUSINESS.phoneDisplay} or send us a message and our team will get back to you.
+            {t("home.ctaBody", { phone: BUSINESS.phoneDisplay })}
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <CallNowButton tone="gold" size="lg" />
