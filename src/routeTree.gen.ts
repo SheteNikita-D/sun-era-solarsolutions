@@ -18,6 +18,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as Proposal3kwRouteImport } from './routes/proposal-3kw'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SolarSolutionsRouteImport } from './routes/solar-solutions'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WhyChooseUsRouteImport } from './routes/why-choose-us'
 
 const IndexRoute = IndexRouteImport.update({
@@ -65,6 +66,11 @@ const SolarSolutionsRoute = SolarSolutionsRouteImport.update({
   path: '/solar-solutions',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WhyChooseUsRoute = WhyChooseUsRouteImport.update({
   id: '/why-choose-us',
   path: '/why-choose-us',
@@ -81,6 +87,7 @@ export interface FileRoutesByFullPath {
   '/proposal-3kw': typeof Proposal3kwRoute
   '/services': typeof ServicesRoute
   '/solar-solutions': typeof SolarSolutionsRoute
+  '/terms': typeof TermsRoute
   '/why-choose-us': typeof WhyChooseUsRoute
 }
 export interface FileRoutesByTo {
@@ -93,6 +100,7 @@ export interface FileRoutesByTo {
   '/proposal-3kw': typeof Proposal3kwRoute
   '/services': typeof ServicesRoute
   '/solar-solutions': typeof SolarSolutionsRoute
+  '/terms': typeof TermsRoute
   '/why-choose-us': typeof WhyChooseUsRoute
 }
 export interface FileRoutesById {
@@ -106,6 +114,7 @@ export interface FileRoutesById {
   '/proposal-3kw': typeof Proposal3kwRoute
   '/services': typeof ServicesRoute
   '/solar-solutions': typeof SolarSolutionsRoute
+  '/terms': typeof TermsRoute
   '/why-choose-us': typeof WhyChooseUsRoute
 }
 export interface FileRouteTypes {
@@ -120,6 +129,7 @@ export interface FileRouteTypes {
     | '/proposal-3kw'
     | '/services'
     | '/solar-solutions'
+    | '/terms'
     | '/why-choose-us'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -132,6 +142,7 @@ export interface FileRouteTypes {
     | '/proposal-3kw'
     | '/services'
     | '/solar-solutions'
+    | '/terms'
     | '/why-choose-us'
   id:
     | '__root__'
@@ -144,6 +155,7 @@ export interface FileRouteTypes {
     | '/proposal-3kw'
     | '/services'
     | '/solar-solutions'
+    | '/terms'
     | '/why-choose-us'
   fileRoutesById: FileRoutesById
 }
@@ -157,6 +169,7 @@ export interface RootRouteChildren {
   Proposal3kwRoute: typeof Proposal3kwRoute
   ServicesRoute: typeof ServicesRoute
   SolarSolutionsRoute: typeof SolarSolutionsRoute
+  TermsRoute: typeof TermsRoute
   WhyChooseUsRoute: typeof WhyChooseUsRoute
 }
 
@@ -225,6 +238,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SolarSolutionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/why-choose-us': {
       id: '/why-choose-us'
       path: '/why-choose-us'
@@ -245,6 +265,7 @@ const rootRouteChildren: RootRouteChildren = {
   Proposal3kwRoute: Proposal3kwRoute,
   ServicesRoute: ServicesRoute,
   SolarSolutionsRoute: SolarSolutionsRoute,
+  TermsRoute: TermsRoute,
   WhyChooseUsRoute: WhyChooseUsRoute,
 }
 export const routeTree = rootRouteImport

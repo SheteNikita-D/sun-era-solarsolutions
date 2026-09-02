@@ -37,6 +37,7 @@ const SERVICE_ICONS = {
 } as const;
 
 function Index() {
+  const { lang, t } = useLang();
   return (
     <SiteLayout>
       <section className="relative overflow-hidden border-b border-border">
@@ -47,13 +48,12 @@ function Index() {
         />
         <div className="absolute inset-0 bg-charcoal/70" />
         <div className="container-page relative py-20 text-charcoal-foreground md:py-28">
-          <p className="eyebrow text-gold">Niphad · Nashik · Maharashtra</p>
+          <p className="eyebrow text-gold">{t("home.eyebrow")}</p>
           <h1 className="mt-4 max-w-3xl font-display text-3xl font-bold text-balance md:text-5xl">
-            Solar systems installed with quality components and professional workmanship
+            {t("home.h1")}
           </h1>
           <p className="mt-5 max-w-2xl text-base text-charcoal-foreground/80 md:text-lg">
-            Sun_Era Solar Solutions designs and installs on-grid and off-grid solar systems,
-            solar street lights and house wiring for homes and businesses.
+            {t("home.intro")}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <QuoteButton size="lg" />
