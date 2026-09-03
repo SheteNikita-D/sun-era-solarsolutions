@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Phone, MessageCircle, FileText } from "lucide-react";
 
 import { BUSINESS, whatsappUrl } from "@/lib/business";
+import { externalClick } from "@/lib/external";
 import { trackContactEvent, trackEvent } from "@/lib/analytics";
 import { useLang } from "@/lib/lang";
 
@@ -23,7 +24,7 @@ export function MobileCTABar() {
           href={whatsappUrl()}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => void trackContactEvent("message_cta_clicked")}
+          onClick={externalClick(whatsappUrl(), () => void trackContactEvent("message_cta_clicked"))}
           className="flex flex-col items-center gap-1 py-2.5 text-xs font-semibold text-primary"
         >
           <MessageCircle className="size-5" aria-hidden="true" />
