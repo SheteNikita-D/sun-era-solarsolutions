@@ -67,7 +67,9 @@ export function MessageUsButton({
       href={whatsappUrl(message)}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={() => void trackContactEvent("message_cta_clicked")}
+      onClick={externalClick(whatsappUrl(message), () =>
+        void trackContactEvent("message_cta_clicked"),
+      )}
       className={cn(ctaVariants({ tone, size }), className)}
       aria-label="Message Sun_Era Solar Solutions on WhatsApp"
     >
