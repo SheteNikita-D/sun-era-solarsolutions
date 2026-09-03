@@ -3,6 +3,7 @@ import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 
 import { Logo } from "./Logo";
 import { BUSINESS, whatsappUrl } from "@/lib/business";
+import { externalClick } from "@/lib/external";
 import { trackContactEvent } from "@/lib/analytics";
 import { useLang } from "@/lib/lang";
 import type { StringKey } from "@/lib/translations";
@@ -96,7 +97,7 @@ export function Footer() {
                 href={whatsappUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => void trackContactEvent("message_cta_clicked")}
+                onClick={externalClick(whatsappUrl(), () => void trackContactEvent("message_cta_clicked"))}
                 className="flex items-start gap-2.5 text-charcoal-foreground/80 hover:text-gold"
               >
                 <MessageCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />

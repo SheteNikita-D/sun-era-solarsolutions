@@ -4,6 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 import { BUSINESS, whatsappUrl } from "@/lib/business";
+import { externalClick } from "@/lib/external";
 import { trackContactEvent, trackEvent } from "@/lib/analytics";
 import { useLang } from "@/lib/lang";
 
@@ -67,7 +68,9 @@ export function MessageUsButton({
       href={whatsappUrl(message)}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={() => void trackContactEvent("message_cta_clicked")}
+      onClick={externalClick(whatsappUrl(message), () =>
+        void trackContactEvent("message_cta_clicked"),
+      )}
       className={cn(ctaVariants({ tone, size }), className)}
       aria-label="Message Sun_Era Solar Solutions on WhatsApp"
     >
