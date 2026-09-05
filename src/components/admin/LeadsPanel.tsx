@@ -44,10 +44,10 @@ export function LeadsPanel() {
     },
   });
 
-  async function setStatus(id: string, status: string) {
+  async function setStatus(id: string, status: (typeof STATUSES)[number]) {
     const { error } = await supabase
       .from("leads")
-      .update({ status: status as Lead["status"] })
+      .update({ status })
       .eq("id", id);
     if (error) {
       toast.error("Could not update this lead.");
@@ -85,7 +85,7 @@ export function LeadsPanel() {
                 <td className="py-2.5">
                   <select
                     value={l.status}
-                    onChange={(e) => void setStatus(l.id, e.target.value)}
+                    onChange={(e) => void setStatus(l.id, e.target.value as (typeof STATUSES)[number])}
                     className="h-9 rounded-md border border-input bg-background px-2 text-xs"
                     aria-label={`Status for ${l.name}`}
                   >
