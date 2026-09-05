@@ -56,7 +56,7 @@ export function AdminOverview() {
     },
   });
 
-  const groups: { title: string; items: { label: string; value?: number }[] }[] = [
+  const groups: { title: string; items: { label: string; value: number | undefined }[] }[] = [
     {
       title: "Visitors",
       items: [
