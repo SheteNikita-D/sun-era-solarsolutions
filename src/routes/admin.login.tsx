@@ -28,16 +28,33 @@ export const Route = createFileRoute("/admin/login")({
 function AdminLogin() {
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
+  const [mode, setMode] = useState<"signin" | "signup">("signin");
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (busy) return;
     const fd = new FormData(e.currentTarget);
+    const email = String(fd.get("email") ?? "").trim();
+    const password = String(fd.get("password") ?? "");
     setBusy(true);
-    const { error } = await supabase.auth.signInWithPassword({
-      email: String(fd.get("email") ?? "").trim(),
-      password: String(fd.get("password") ?? ""),
-    });
+    if (mode === "signup") {
+      const { error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: { emailRedirectTo: `${window.location.origin}/admin/login` },
+      });
+      setBusy(false);
+      if (error) {
+        toast.error("Could not create the account. It may already exist.");
+        return;
+      }
+      toast.success(
+        "Account created. Ask for dashboard access to be switched on for this email.",
+      );
+      setMode("signin");
+      return;
+    }
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
     setBusy(false);
     if (error) {
       toast.error("Sign-in failed. Please check your email and password.");
@@ -45,6 +62,7 @@ function AdminLogin() {
     }
     void navigate({ to: "/admin" });
   }
+
 
   return (
     <SiteLayout>
