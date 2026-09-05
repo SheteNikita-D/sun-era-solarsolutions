@@ -108,7 +108,16 @@ function AdminLogin() {
               className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-primary font-display text-sm font-semibold text-primary-foreground disabled:opacity-60"
             >
               {busy && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
-              Sign in
+              {mode === "signup" ? "Create account" : "Sign in"}
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode(mode === "signup" ? "signin" : "signup")}
+              className="w-full text-center text-xs text-muted-foreground underline"
+            >
+              {mode === "signup"
+                ? "Already have an account? Sign in"
+                : "First time here? Create the business account"}
             </button>
           </form>
         </div>
