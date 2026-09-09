@@ -126,13 +126,10 @@ export function Footer() {
       </div>
 
       <div className="border-t border-charcoal-foreground/10">
-        <div className="container-page flex flex-col gap-2 py-5 text-xs text-charcoal-foreground/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>
+        <div className="container-page flex justify-center py-5 text-xs text-charcoal-foreground/60">
+          <p className="text-center">
             © {new Date().getFullYear()} Sun_Era Solar Solutions. {t("footer.rights")}
           </p>
-          <Link to="/admin/login" className="hover:text-gold">
-            {t("footer.login")}
-          </Link>
         </div>
       </div>
     </footer>
