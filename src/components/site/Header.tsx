@@ -62,7 +62,7 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <LanguageToggle className="hidden sm:flex" />
-          <QuoteButton size="sm" className="hidden sm:inline-flex" />
+          <QuoteButton size="sm" className="hidden xl:inline-flex" />
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
