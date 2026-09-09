@@ -43,15 +43,15 @@ export function Header() {
           </span>
         </Link>
 
-        <nav aria-label="Main navigation" className="hidden xl:block">
-          <ul className="flex items-center gap-1">
+        <nav aria-label="Main navigation" className="hidden min-w-0 lg:block">
+          <ul className="flex items-center gap-0 xl:gap-1">
             {NAV.map((item) => (
-              <li key={item.to}>
+              <li key={item.to} className="shrink-0">
                 <Link
                   to={item.to}
                   activeOptions={{ exact: item.to === "/" }}
                   activeProps={{ className: "text-primary bg-secondary" }}
-                  className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                  className="rounded-md px-2 py-2 text-[0.8rem] font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground xl:px-3 xl:text-sm"
                 >
                   {t(item.key)}
                 </Link>
@@ -62,11 +62,11 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <LanguageToggle className="hidden sm:flex" />
-          <QuoteButton size="sm" className="hidden sm:inline-flex" />
+          <QuoteButton size="sm" className="hidden 2xl:inline-flex" />
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="rounded-md border border-border p-2 text-foreground xl:hidden"
+            className="rounded-md border border-border p-2 text-foreground lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? t("nav.closeMenu") : t("nav.openMenu")}
@@ -80,7 +80,7 @@ export function Header() {
         <nav
           id="mobile-nav"
           aria-label="Mobile navigation"
-          className="border-t border-border bg-background xl:hidden"
+          className="border-t border-border bg-background lg:hidden"
         >
           <ul className="container-page grid gap-1 py-3">
             {NAV.map((item) => (
