@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { LangProvider } from "../lib/lang";
+import { trackPageView } from "../lib/analytics";
 import { Toaster } from "../components/ui/sonner";
 
 function NotFoundComponent() {
@@ -123,6 +124,16 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+function PageViewTracker() {
+  const router = useRouter();
+  const pathname = router.state.location.pathname;
+  useEffect(() => {
+    if (pathname.startsWith("/admin")) return;
+    void trackPageView(pathname);
+  }, [pathname]);
+  return null;
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
@@ -131,6 +142,7 @@ function RootComponent() {
       <LangProvider>
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />
+        <PageViewTracker />
         <Toaster />
       </LangProvider>
     </QueryClientProvider>
