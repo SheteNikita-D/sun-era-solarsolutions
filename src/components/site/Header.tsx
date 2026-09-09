@@ -66,7 +66,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="rounded-md border border-border p-2 text-foreground xl:hidden"
+            className="rounded-md border border-border p-2 text-foreground lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? t("nav.closeMenu") : t("nav.openMenu")}
@@ -80,7 +80,7 @@ export function Header() {
         <nav
           id="mobile-nav"
           aria-label="Mobile navigation"
-          className="border-t border-border bg-background xl:hidden"
+          className="border-t border-border bg-background lg:hidden"
         >
           <ul className="container-page grid gap-1 py-3">
             {NAV.map((item) => (
