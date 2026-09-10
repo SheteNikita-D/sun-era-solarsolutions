@@ -146,10 +146,11 @@ export function Footer() {
             aria-label="Staff area"
             title=""
             rel="nofollow"
-            className="absolute right-0 bottom-4 size-4 rounded-full text-transparent opacity-0 transition-opacity select-none hover:opacity-40 focus-visible:opacity-60"
+            className="absolute right-0 bottom-0 z-10 size-11 cursor-default rounded-full text-transparent opacity-0 transition-opacity select-none hover:opacity-30 focus-visible:opacity-60"
           >
             ·
           </Link>
+
         </div>
       </div>
     </footer>
