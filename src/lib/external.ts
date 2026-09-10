@@ -1,31 +1,33 @@
 /**
- * Opens an external destination (WhatsApp, phone, mail) as a real top-level
- * navigation. Inside an embedded frame a plain target="_blank" link can be
- * downgraded to an in-frame load, and WhatsApp refuses to be framed
- * (ERR_BLOCKED_BY_RESPONSE). Opening a new tab — or escaping to the top
- * window — avoids that entirely.
+ * Helpers for opening external destinations (WhatsApp, phone, mail).
+ *
+ * WhatsApp refuses to be framed (ERR_BLOCKED_BY_RESPONSE), so we must never
+ * navigate the current frame to a wa.me URL. Real anchors with
+ * target="_blank" are the reliable path: the browser handles the user gesture
+ * itself. Programmatic opens fall back to a synthesised top-level anchor
+ * click instead of a same-frame navigation.
  */
 export function openExternal(url: string) {
   if (typeof window === "undefined") return;
   const opened = window.open(url, "_blank", "noopener,noreferrer");
   if (opened) return;
-  try {
-    if (window.top && window.top !== window.self) {
-      window.top.location.href = url;
-      return;
-    }
-  } catch {
-    /* cross-origin top frame — fall through to a same-frame navigation */
-  }
-  window.location.href = url;
+  const a = document.createElement("a");
+  a.href = url;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  a.style.display = "none";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
 }
 
-/** Click handler for external anchors: keeps the href for accessibility. */
-export function externalClick(url: string, onTrack?: () => void) {
-  return (event: React.MouseEvent<HTMLAnchorElement>) => {
+/**
+ * Click handler for external anchors: records the interaction and then lets
+ * the anchor's own target="_blank" navigation happen. We deliberately do not
+ * preventDefault — intercepting it can end in a blocked in-frame load.
+ */
+export function externalClick(_url: string, onTrack?: () => void) {
+  return (_event: React.MouseEvent<HTMLAnchorElement>) => {
     onTrack?.();
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
-    event.preventDefault();
-    openExternal(url);
   };
 }
