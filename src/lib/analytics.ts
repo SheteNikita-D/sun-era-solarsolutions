@@ -55,9 +55,16 @@ function approximateRegion(): string {
   }
 }
 
+/** Guards against double-counting the same page from a re-render or remount. */
+let lastView: { page: string; at: number } | null = null;
+
 export async function trackPageView(page: string) {
   const sid = getAnonymousSessionId();
   if (!sid) return;
+  if (page.startsWith("/admin")) return;
+  const now = Date.now();
+  if (lastView && lastView.page === page && now - lastView.at < 30_000) return;
+  lastView = { page, at: now };
   try {
     await Promise.all([
       supabase.from("page_views").insert({ page, anonymous_session_id: sid }),

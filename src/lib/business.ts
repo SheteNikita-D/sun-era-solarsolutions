@@ -20,6 +20,8 @@ export const BUSINESS = {
   },
   addressOneLine:
     "Yogeshwar Building, Sangram Gali, Niphad, Nashik, Maharashtra – 422303",
+  instagramHandle: "sun_era-energy",
+  instagramUrl: "https://www.instagram.com/sun_era-energy/",
 } as const;
 
 export const WHATSAPP_PREFILL =
