@@ -113,6 +113,17 @@ export function Footer() {
                 {BUSINESS.email}
               </a>
             </li>
+            <li>
+              <a
+                href={BUSINESS.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start gap-2.5 text-charcoal-foreground/80 hover:text-gold"
+              >
+                <Instagram className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                {BUSINESS.instagramHandle}
+              </a>
+            </li>
             <li className="flex items-start gap-2.5 text-charcoal-foreground/70">
               <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
               <address className="not-italic">
@@ -126,10 +137,19 @@ export function Footer() {
       </div>
 
       <div className="border-t border-charcoal-foreground/10">
-        <div className="container-page flex justify-center py-5 text-xs text-charcoal-foreground/60">
+        <div className="container-page relative flex justify-center py-5 text-xs text-charcoal-foreground/60">
           <p className="text-center">
             © {new Date().getFullYear()} Sun_Era Solar Solutions. {t("footer.rights")}
           </p>
+          <Link
+            to="/admin/login"
+            aria-label="Staff area"
+            title=""
+            rel="nofollow"
+            className="absolute right-0 bottom-4 size-4 rounded-full text-transparent opacity-0 transition-opacity select-none hover:opacity-40 focus-visible:opacity-60"
+          >
+            ·
+          </Link>
         </div>
       </div>
     </footer>
