@@ -1,5 +1,6 @@
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Phone, Mail, MapPin, MessageCircle, Instagram } from "lucide-react";
+import { Phone, Mail, MapPin, MessageCircle, Instagram, Sun, LayoutDashboard } from "lucide-react";
 
 import { Logo } from "./Logo";
 import { BUSINESS, whatsappUrl } from "@/lib/business";
@@ -7,6 +8,7 @@ import { externalClick } from "@/lib/external";
 import { trackContactEvent } from "@/lib/analytics";
 import { useLang } from "@/lib/lang";
 import type { StringKey } from "@/lib/translations";
+import { supabase } from "@/integrations/supabase/client";
 
 const QUICK: { to: string; key: StringKey }[] = [
   { to: "/about", key: "nav.about" },
@@ -25,6 +27,25 @@ const LEGAL: { to: string; key: StringKey }[] = [
 
 export function Footer() {
   const { t } = useLang();
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      const { data } = await supabase.auth.getUser();
+      const user = data.user;
+      if (!user) return;
+      const { data: admin } = await supabase
+        .from("admins")
+        .select("id")
+        .eq("id", user.id)
+        .maybeSingle();
+      if (active && admin) setIsAdmin(true);
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <footer className="mt-20 bg-charcoal text-charcoal-foreground">
@@ -141,16 +162,24 @@ export function Footer() {
           <p className="text-center">
             © {new Date().getFullYear()} Sun_Era Solar Solutions. {t("footer.rights")}
           </p>
+          {isAdmin && (
+            <Link
+              to="/admin"
+              className="absolute right-10 bottom-1/2 z-10 inline-flex translate-y-1/2 items-center gap-1.5 rounded-md bg-gold px-3 py-1.5 text-xs font-semibold text-charcoal transition-opacity hover:opacity-90"
+            >
+              <LayoutDashboard className="size-3.5" aria-hidden="true" />
+              Dashboard
+            </Link>
+          )}
           <Link
             to="/admin/login"
             aria-label="Staff area"
-            title=""
+            title="Staff area"
             rel="nofollow"
-            className="absolute right-0 bottom-0 z-10 size-11 cursor-default rounded-full text-transparent opacity-0 transition-opacity select-none hover:opacity-30 focus-visible:opacity-60"
+            className="absolute right-0 bottom-1/2 z-10 inline-flex translate-y-1/2 items-center justify-center rounded-full p-1.5 text-charcoal-foreground/25 transition-colors hover:text-gold focus-visible:text-gold"
           >
-            ·
+            <Sun className="size-3.5" aria-hidden="true" />
           </Link>
-
         </div>
       </div>
     </footer>
