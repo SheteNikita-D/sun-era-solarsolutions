@@ -1,5 +1,6 @@
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Phone, Mail, MapPin, MessageCircle, Instagram } from "lucide-react";
+import { Phone, Mail, MapPin, MessageCircle, Instagram, Sun, LayoutDashboard } from "lucide-react";
 
 import { Logo } from "./Logo";
 import { BUSINESS, whatsappUrl } from "@/lib/business";
@@ -7,6 +8,7 @@ import { externalClick } from "@/lib/external";
 import { trackContactEvent } from "@/lib/analytics";
 import { useLang } from "@/lib/lang";
 import type { StringKey } from "@/lib/translations";
+import { supabase } from "@/integrations/supabase/client";
 
 const QUICK: { to: string; key: StringKey }[] = [
   { to: "/about", key: "nav.about" },
