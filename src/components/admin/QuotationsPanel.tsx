@@ -108,7 +108,7 @@ export function QuotationsPanel() {
 
   return (
     <div className="space-y-8">
-      <section>
+      <section className="print:hidden">
         <h2 className="font-display text-sm font-semibold tracking-wider uppercase">
           Quotation requests
         </h2>
@@ -183,7 +183,7 @@ export function QuotationsPanel() {
         </div>
       </section>
 
-      <section>
+      <section className="print:hidden">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-display text-sm font-semibold tracking-wider uppercase">
             Saved quotations
