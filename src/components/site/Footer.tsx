@@ -27,6 +27,25 @@ const LEGAL: { to: string; key: StringKey }[] = [
 
 export function Footer() {
   const { t } = useLang();
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      const { data } = await supabase.auth.getUser();
+      const user = data.user;
+      if (!user) return;
+      const { data: admin } = await supabase
+        .from("admins")
+        .select("id")
+        .eq("id", user.id)
+        .maybeSingle();
+      if (active && admin) setIsAdmin(true);
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <footer className="mt-20 bg-charcoal text-charcoal-foreground">
