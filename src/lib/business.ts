@@ -176,6 +176,8 @@ export function calculateProposalPricing(pricing: ProposalPricing) {
   };
 }
 
+export const canDeleteQuotationRequest = (status: string) => status === "Closed";
+
 export function parseProposalPricing(value: string | null | undefined): ProposalPricing | null {
   if (!value) return null;
   try {

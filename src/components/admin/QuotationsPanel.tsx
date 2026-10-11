@@ -8,6 +8,7 @@ import { formatDateTime, formatINR } from "@/lib/admin";
 import {
   BUSINESS,
   calculateProposalPricing,
+  canDeleteQuotationRequest,
   DEFAULT_PROPOSAL_PRICING,
   parseProposalPricing,
   PROPOSAL_PRICING_SETTING_KEY,
@@ -127,7 +128,7 @@ export function QuotationsPanel() {
   }
 
   async function deleteClosedRequest(request: RequestRow) {
-    if (request.status !== "Closed") return;
+    if (!canDeleteQuotationRequest(request.status)) return;
     if (!window.confirm(`Delete the closed request from ${request.name}? Any saved quotation will be kept.`)) return;
     const { error: detachError } = await supabase
       .from("quotations")
@@ -214,7 +215,7 @@ export function QuotationsPanel() {
                   >
                     Call
                   </a>
-                  {r.status === "Closed" && (
+                  {canDeleteQuotationRequest(r.status) && (
                     <button
                       type="button"
                       onClick={() => void deleteClosedRequest(r)}
