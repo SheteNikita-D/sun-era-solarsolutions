@@ -152,6 +152,53 @@ export const PROPOSAL_3KW = {
   ],
 } as const;
 
+export const PROPOSAL_PRICING_SETTING_KEY = "proposal_3kw_pricing";
+export type ProposalPricing = {
+  systemPrice: number;
+  gst: number;
+  licensing: number;
+  subsidy: number;
+};
+export const DEFAULT_PROPOSAL_PRICING: ProposalPricing = {
+  systemPrice: 183000,
+  gst: 21960,
+  licensing: 10000,
+  subsidy: 78000,
+};
+
+export function calculateProposalPricing(pricing: ProposalPricing) {
+  const systemTotal = pricing.systemPrice + pricing.gst;
+  const customerTotal = systemTotal + pricing.licensing;
+  return {
+    systemTotal,
+    customerTotal,
+    afterSubsidy: Math.max(customerTotal - pricing.subsidy, 0),
+  };
+}
+
+export const canDeleteQuotationRequest = (status: string) => status === "Closed";
+
+export function parseProposalPricing(value: string | null | undefined): ProposalPricing | null {
+  if (!value) return null;
+  try {
+    const parsed: unknown = JSON.parse(value);
+    if (typeof parsed !== "object" || parsed === null) return null;
+    const pricing = parsed as Partial<ProposalPricing>;
+    const values = [pricing.systemPrice, pricing.gst, pricing.licensing, pricing.subsidy];
+    if (!values.every((amount) => typeof amount === "number" && Number.isFinite(amount) && amount >= 0)) {
+      return null;
+    }
+    return {
+      systemPrice: pricing.systemPrice as number,
+      gst: pricing.gst as number,
+      licensing: pricing.licensing as number,
+      subsidy: pricing.subsidy as number,
+    };
+  } catch {
+    return null;
+  }
+}
+
 export const PROPERTY_TYPES = ["Residential", "Commercial", "Industrial"] as const;
 
 export const SERVICE_OPTIONS = [

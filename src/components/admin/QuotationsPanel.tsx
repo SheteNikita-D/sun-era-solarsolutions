@@ -5,7 +5,15 @@ import { toast } from "sonner";
 
 import { supabase } from "@/integrations/supabase/client";
 import { formatDateTime, formatINR } from "@/lib/admin";
-import { BUSINESS } from "@/lib/business";
+import {
+  BUSINESS,
+  calculateProposalPricing,
+  canDeleteQuotationRequest,
+  DEFAULT_PROPOSAL_PRICING,
+  parseProposalPricing,
+  PROPOSAL_PRICING_SETTING_KEY,
+  type ProposalPricing,
+} from "@/lib/business";
 import { openExternal } from "@/lib/external";
 
 type RequestRow = {
@@ -97,6 +105,19 @@ export function QuotationsPanel() {
     },
   });
 
+  const proposalPricing = useQuery({
+    queryKey: ["proposal-pricing", PROPOSAL_PRICING_SETTING_KEY],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("site_settings")
+        .select("value")
+        .eq("key", PROPOSAL_PRICING_SETTING_KEY)
+        .maybeSingle();
+      if (error) throw error;
+      return parseProposalPricing(data?.value) ?? DEFAULT_PROPOSAL_PRICING;
+    },
+  });
+
   async function setRequestStatus(id: string, status: string) {
     const { error } = await supabase.from("quotation_requests").update({ status }).eq("id", id);
     if (error) {
@@ -104,6 +125,27 @@ export function QuotationsPanel() {
       return;
     }
     void qc.invalidateQueries({ queryKey: ["admin", "quotation_requests"] });
+  }
+
+  async function deleteClosedRequest(request: RequestRow) {
+    if (!canDeleteQuotationRequest(request.status)) return;
+    if (!window.confirm(`Delete the closed request from ${request.name}? Any saved quotation will be kept.`)) return;
+    const { error: detachError } = await supabase
+      .from("quotations")
+      .update({ request_id: null })
+      .eq("request_id", request.id);
+    if (detachError) {
+      toast.error("Could not remove the request. Its saved quotation was left unchanged.");
+      return;
+    }
+    const { error } = await supabase.from("quotation_requests").delete().eq("id", request.id);
+    if (error) {
+      toast.error("Could not delete the closed request.");
+      return;
+    }
+    toast.success("Closed request deleted. Saved quotations were kept.");
+    void qc.invalidateQueries({ queryKey: ["admin", "quotation_requests"] });
+    void qc.invalidateQueries({ queryKey: ["admin", "quotations"] });
   }
 
   return (
@@ -173,6 +215,16 @@ export function QuotationsPanel() {
                   >
                     Call
                   </a>
+                  {canDeleteQuotationRequest(r.status) && (
+                    <button
+                      type="button"
+                      onClick={() => void deleteClosedRequest(r)}
+                      className="inline-flex h-9 items-center gap-2 rounded-md border border-destructive px-3 text-sm font-semibold text-destructive"
+                    >
+                      <Trash2 className="size-4" aria-hidden="true" />
+                      Delete closed request
+                    </button>
+                  )}
                 </div>
               </article>
             );
@@ -182,6 +234,11 @@ export function QuotationsPanel() {
           )}
         </div>
       </section>
+
+      <ProposalPricingEditor
+        key={JSON.stringify(proposalPricing.data ?? DEFAULT_PROPOSAL_PRICING)}
+        initial={proposalPricing.data ?? DEFAULT_PROPOSAL_PRICING}
+      />
 
       <section className="print:hidden">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -244,6 +301,80 @@ export function QuotationsPanel() {
         />
       )}
     </div>
+  );
+}
+
+function ProposalPricingEditor({ initial }: { initial: ProposalPricing }) {
+  const qc = useQueryClient();
+  const [pricing, setPricing] = useState(initial);
+  const [saving, setSaving] = useState(false);
+  const totals = calculateProposalPricing(pricing);
+
+  async function savePricing() {
+    setSaving(true);
+    const { error } = await supabase.from("site_settings").upsert(
+      {
+        key: PROPOSAL_PRICING_SETTING_KEY,
+        value: JSON.stringify(pricing),
+        label: "Customer-facing 3KW proposal pricing",
+      },
+      { onConflict: "key" },
+    );
+    setSaving(false);
+    if (error) {
+      toast.error("Could not save proposal prices.");
+      return;
+    }
+    toast.success("Customer-facing 3KW proposal prices updated.");
+    void qc.invalidateQueries({ queryKey: ["proposal-pricing", PROPOSAL_PRICING_SETTING_KEY] });
+  }
+
+  const fields: Array<{ key: keyof ProposalPricing; label: string }> = [
+    { key: "systemPrice", label: "System price (₹)" },
+    { key: "gst", label: "GST amount (₹)" },
+    { key: "licensing", label: "Net meter licensing (₹)" },
+    { key: "subsidy", label: "Listed subsidy (₹)" },
+  ];
+
+  return (
+    <section className={`${card} print:hidden`}>
+      <h2 className="font-display text-sm font-semibold tracking-wider uppercase">
+        Customer-facing 3KW proposal prices
+      </h2>
+      <p className="mt-1 text-sm text-muted-foreground">
+        Changes here update the public 3KW proposal. Custom quotations can still use any capacity.
+      </p>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        {fields.map(({ key, label }) => (
+          <label key={key} className="text-sm font-medium">
+            {label}
+            <input
+              className={`${input} mt-1.5`}
+              type="number"
+              min="0"
+              step="1"
+              value={pricing[key]}
+              onChange={(event) =>
+                setPricing((current) => ({ ...current, [key]: Math.max(0, Number(event.target.value) || 0) }))
+              }
+            />
+          </label>
+        ))}
+      </div>
+      <dl className="mt-4 grid gap-2 border-t border-border pt-4 text-sm sm:grid-cols-2">
+        <Field label="System total" value={formatINR(totals.systemTotal)} />
+        <Field label="Cost to customer" value={formatINR(totals.customerTotal)} />
+        <Field label="Effective price after subsidy" value={formatINR(totals.afterSubsidy)} />
+      </dl>
+      <button
+        type="button"
+        disabled={saving}
+        onClick={() => void savePricing()}
+        className="mt-4 h-10 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground disabled:opacity-60"
+      >
+        {saving ? "Saving…" : "Save customer prices"}
+      </button>
+    </section>
   );
 }
 
