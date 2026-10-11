@@ -1,8 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
 
 import { SiteLayout, PageHero, Section } from "@/components/site/SiteLayout";
 import { CallNowButton, QuoteButton } from "@/components/site/cta";
-import { PROPOSAL_3KW } from "@/lib/business";
+import {
+  DEFAULT_PROPOSAL_PRICING,
+  parseProposalPricing,
+  PROPOSAL_3KW,
+  PROPOSAL_PRICING_SETTING_KEY,
+} from "@/lib/business";
+import { formatINR } from "@/lib/admin";
 
 export const Route = createFileRoute("/proposal-3kw")({
   head: () => ({
@@ -27,6 +35,30 @@ export const Route = createFileRoute("/proposal-3kw")({
 
 function Proposal() {
   const p = PROPOSAL_3KW;
+  const pricing = useQuery({
+    queryKey: ["proposal-pricing", PROPOSAL_PRICING_SETTING_KEY],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("site_settings")
+        .select("value")
+        .eq("key", PROPOSAL_PRICING_SETTING_KEY)
+        .maybeSingle();
+      if (error) throw error;
+      return parseProposalPricing(data?.value) ?? DEFAULT_PROPOSAL_PRICING;
+    },
+  });
+  const currentPrices = pricing.data ?? DEFAULT_PROPOSAL_PRICING;
+  const systemTotal = currentPrices.systemPrice + currentPrices.gst;
+  const customerTotal = systemTotal + currentPrices.licensing;
+  const priceRows = [
+    { label: "System Price", value: currentPrices.systemPrice },
+    { label: "GST", value: currentPrices.gst },
+    { label: "System Total", value: systemTotal, emphasis: true },
+    { label: "Net Meter Licensing Charges", value: currentPrices.licensing },
+    { label: "Cost to Customer", value: customerTotal, emphasis: true },
+    { label: "Listed MNRE Subsidy", value: currentPrices.subsidy },
+    { label: "Effective Price After Listed Subsidy", value: Math.max(customerTotal - currentPrices.subsidy, 0), emphasis: true },
+  ];
   return (
     <SiteLayout>
       <PageHero
@@ -60,17 +92,17 @@ function Proposal() {
 
       <Section tone="muted" title="Pricing">
         <ul className="max-w-xl divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
-          {p.price.map((row) => (
+          {priceRows.map((row) => (
             <li
               key={row.label}
               className={`flex items-center justify-between gap-4 px-5 py-3.5 text-sm ${
-                "emphasis" in row && row.emphasis ? "font-semibold text-foreground" : ""
+                row.emphasis ? "font-semibold text-foreground" : ""
               }`}
             >
-              <span className={"emphasis" in row && row.emphasis ? "" : "text-muted-foreground"}>
+              <span className={row.emphasis ? "" : "text-muted-foreground"}>
                 {row.label}
               </span>
-              <span className="font-display">{row.value}</span>
+              <span className="font-display">{formatINR(row.value)}</span>
             </li>
           ))}
         </ul>
