@@ -7,6 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { formatDateTime, formatINR } from "@/lib/admin";
 import {
   BUSINESS,
+  calculateProposalPricing,
   DEFAULT_PROPOSAL_PRICING,
   parseProposalPricing,
   PROPOSAL_PRICING_SETTING_KEY,
@@ -233,7 +234,10 @@ export function QuotationsPanel() {
         </div>
       </section>
 
-      <ProposalPricingEditor initial={proposalPricing.data ?? DEFAULT_PROPOSAL_PRICING} />
+      <ProposalPricingEditor
+        key={JSON.stringify(proposalPricing.data ?? DEFAULT_PROPOSAL_PRICING)}
+        initial={proposalPricing.data ?? DEFAULT_PROPOSAL_PRICING}
+      />
 
       <section className="print:hidden">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -303,9 +307,7 @@ function ProposalPricingEditor({ initial }: { initial: ProposalPricing }) {
   const qc = useQueryClient();
   const [pricing, setPricing] = useState(initial);
   const [saving, setSaving] = useState(false);
-  const total = pricing.systemPrice + pricing.gst;
-  const customerTotal = total + pricing.licensing;
-  const afterSubsidy = Math.max(customerTotal - pricing.subsidy, 0);
+  const totals = calculateProposalPricing(pricing);
 
   async function savePricing() {
     setSaving(true);
@@ -359,9 +361,9 @@ function ProposalPricingEditor({ initial }: { initial: ProposalPricing }) {
         ))}
       </div>
       <dl className="mt-4 grid gap-2 border-t border-border pt-4 text-sm sm:grid-cols-2">
-        <Field label="System total" value={formatINR(total)} />
-        <Field label="Cost to customer" value={formatINR(customerTotal)} />
-        <Field label="Effective price after subsidy" value={formatINR(afterSubsidy)} />
+        <Field label="System total" value={formatINR(totals.systemTotal)} />
+        <Field label="Cost to customer" value={formatINR(totals.customerTotal)} />
+        <Field label="Effective price after subsidy" value={formatINR(totals.afterSubsidy)} />
       </dl>
       <button
         type="button"

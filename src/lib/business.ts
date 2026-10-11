@@ -166,6 +166,16 @@ export const DEFAULT_PROPOSAL_PRICING: ProposalPricing = {
   subsidy: 78000,
 };
 
+export function calculateProposalPricing(pricing: ProposalPricing) {
+  const systemTotal = pricing.systemPrice + pricing.gst;
+  const customerTotal = systemTotal + pricing.licensing;
+  return {
+    systemTotal,
+    customerTotal,
+    afterSubsidy: Math.max(customerTotal - pricing.subsidy, 0),
+  };
+}
+
 export function parseProposalPricing(value: string | null | undefined): ProposalPricing | null {
   if (!value) return null;
   try {

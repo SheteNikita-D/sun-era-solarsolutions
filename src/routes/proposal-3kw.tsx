@@ -6,6 +6,7 @@ import { SiteLayout, PageHero, Section } from "@/components/site/SiteLayout";
 import { CallNowButton, QuoteButton } from "@/components/site/cta";
 import {
   DEFAULT_PROPOSAL_PRICING,
+  calculateProposalPricing,
   parseProposalPricing,
   PROPOSAL_3KW,
   PROPOSAL_PRICING_SETTING_KEY,
@@ -48,16 +49,15 @@ function Proposal() {
     },
   });
   const currentPrices = pricing.data ?? DEFAULT_PROPOSAL_PRICING;
-  const systemTotal = currentPrices.systemPrice + currentPrices.gst;
-  const customerTotal = systemTotal + currentPrices.licensing;
+  const totals = calculateProposalPricing(currentPrices);
   const priceRows = [
     { label: "System Price", value: currentPrices.systemPrice },
     { label: "GST", value: currentPrices.gst },
-    { label: "System Total", value: systemTotal, emphasis: true },
+    { label: "System Total", value: totals.systemTotal, emphasis: true },
     { label: "Net Meter Licensing Charges", value: currentPrices.licensing },
-    { label: "Cost to Customer", value: customerTotal, emphasis: true },
+    { label: "Cost to Customer", value: totals.customerTotal, emphasis: true },
     { label: "Listed MNRE Subsidy", value: currentPrices.subsidy },
-    { label: "Effective Price After Listed Subsidy", value: Math.max(customerTotal - currentPrices.subsidy, 0), emphasis: true },
+    { label: "Effective Price After Listed Subsidy", value: totals.afterSubsidy, emphasis: true },
   ];
   return (
     <SiteLayout>
