@@ -5,8 +5,11 @@ import { toast } from "sonner";
 
 import { SiteLayout, Section } from "@/components/site/SiteLayout";
 import { supabase } from "@/integrations/supabase/client";
+import { oauthReturnPath } from "@/lib/oauth-return-path";
 
 export const Route = createFileRoute("/admin/login")({
+  validateSearch: (s: Record<string, unknown>): { next?: string } =>
+    typeof s["next"] === "string" ? { next: s["next"] } : {},
   head: () => ({
     meta: [
       { title: "Business Login | Sun_Era Solar Solutions" },
@@ -27,6 +30,8 @@ export const Route = createFileRoute("/admin/login")({
 
 function AdminLogin() {
   const navigate = useNavigate();
+  const { next } = Route.useSearch();
+  const returnPath = next ? oauthReturnPath(next) : null;
   const [busy, setBusy] = useState(false);
   const [mode, setMode] = useState<"signin" | "signup">("signin");
 
@@ -41,7 +46,7 @@ function AdminLogin() {
       const { error } = await supabase.auth.signUp({
         email,
         password,
-        options: { emailRedirectTo: `${window.location.origin}/admin/login` },
+        options: { emailRedirectTo: returnPath ? new URL(returnPath, window.location.origin).href : `${window.location.origin}/admin/login` },
       });
       setBusy(false);
       if (error) {
@@ -58,6 +63,10 @@ function AdminLogin() {
     setBusy(false);
     if (error) {
       toast.error("Sign-in failed. Please check your email and password.");
+      return;
+    }
+    if (returnPath && returnPath !== "/") {
+      window.location.assign(returnPath);
       return;
     }
     void navigate({ to: "/admin" });
