@@ -21,6 +21,7 @@ export type Database = {
           id: string
           role: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -46,6 +47,7 @@ export type Database = {
           page: string | null
           source: string | null
         }
+        ComputedFields: never
         Insert: {
           anonymous_session_id: string
           approximate_region?: string | null
@@ -77,6 +79,7 @@ export type Database = {
           resource_id: string | null
           resource_type: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           admin_id?: string | null
@@ -103,6 +106,7 @@ export type Database = {
           role: string
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -134,6 +138,7 @@ export type Database = {
           expires_at: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           anonymous_session_id: string
           created_at?: string
@@ -155,6 +160,7 @@ export type Database = {
           event_type: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           anonymous_session_id: string
           created_at?: string
@@ -182,6 +188,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           answer: string
           answer_mr?: string | null
@@ -218,6 +225,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           approved?: boolean
           category?: string | null
@@ -255,6 +263,7 @@ export type Database = {
           status: Database["public"]["Enums"]["lead_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           created_at?: string
@@ -296,6 +305,7 @@ export type Database = {
           id: string
           page: string
         }
+        ComputedFields: never
         Insert: {
           anonymous_session_id: string
           created_at?: string
@@ -319,6 +329,7 @@ export type Database = {
           request_type: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -353,6 +364,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           approved?: boolean
           capacity_kw?: number | null
@@ -401,6 +413,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address: string
           admin_notes?: string | null
@@ -445,7 +458,7 @@ export type Database = {
           gst_amount: number
           gst_percent: number
           id: string
-          items: Json
+          items: NonNullable<Json>
           notes: string | null
           payable_amount: number
           quotation_number: string
@@ -458,6 +471,7 @@ export type Database = {
           updated_at: string
           valid_until: string | null
         }
+        ComputedFields: never
         Insert: {
           capacity_kw?: number | null
           created_at?: string
@@ -469,7 +483,7 @@ export type Database = {
           gst_amount?: number
           gst_percent?: number
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           notes?: string | null
           payable_amount?: number
           quotation_number: string
@@ -493,7 +507,7 @@ export type Database = {
           gst_amount?: number
           gst_percent?: number
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           notes?: string | null
           payable_amount?: number
           quotation_number?: string
@@ -523,6 +537,7 @@ export type Database = {
           updated_at: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           label?: string | null
@@ -543,7 +558,10 @@ export type Database = {
     }
     Functions: {
       is_admin: { Args: { _uid: string }; Returns: boolean }
-      purge_expired_data: { Args: never; Returns: undefined }
+      purge_expired_data: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
     }
     Enums: {
       lead_status:
