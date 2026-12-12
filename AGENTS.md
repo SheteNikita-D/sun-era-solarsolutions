@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Use the existing public `site_settings` table for admin-editable public business values to avoid duplicating configuration storage.
+- Track schema changes in `drizzle/migrations` and apply them through Lovable Database migrations to keep deployed access rules reproducible.
