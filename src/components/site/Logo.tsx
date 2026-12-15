@@ -1,4 +1,4 @@
-import logoAsset from "@/assets/logo.png.asset.json";
+import logoAsset from "@/assets/logo-transparent.png.asset.json";
 
 import { cn } from "@/lib/utils";
 
